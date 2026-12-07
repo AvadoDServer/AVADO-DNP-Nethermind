@@ -1,6 +1,6 @@
 {
   "name": "avado-dnp-nethermind.public.dappnode.eth",
-  "version": "0.0.75",
+  "version": "0.0.76",
   "upstream": "2.3.0",
   "autoupdate": true,
   "title": "Ethereum node (Nethermind)",
