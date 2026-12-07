@@ -66,6 +66,24 @@ if echo "${EXTRA_OPTS}" | grep -qi -E "network[.-]localip"; then
   LOCALIP_OPTS=""
 fi
 
+# Nethermind 2.3.0 stores the transaction hashes next to the receipts (faster eth_getLogs)
+# and rewrites the receipts it already has in the background. On mainnet that takes about
+# 40 GB more disk, and an older Nethermind can't read the rewritten receipts, so there is
+# no way back to an older package version. Keep the format older versions read with
+# --Receipt.StoreTxHashes=false: no rewrite and no extra disk. Not passed when:
+# - the user set Receipt.StoreTxHashes in EXTRA_OPTS (an option given twice stops
+#   Nethermind from starting); =true there turns the new format on;
+# - this Nethermind doesn't know the option: it arrived in 2.3.0, and older versions
+#   refuse to start on an unknown option.
+RECEIPT_OPTS=""
+if echo "${EXTRA_OPTS}" | grep -qi -E "receipt[.-]storetxhashes"; then
+  echo "Receipts: Receipt.StoreTxHashes is set in EXTRA_OPTS"
+elif /nethermind/nethermind --help 2>/dev/null | grep -q -- "--Receipt.StoreTxHashes"; then
+  RECEIPT_OPTS="--Receipt.StoreTxHashes=false"
+else
+  echo "Receipts: this Nethermind has no Receipt.StoreTxHashes option, not passing it"
+fi
+
 exec /nethermind/nethermind \
   --JsonRpc.JwtSecretFile ${JWT_TOKEN} \
   --JsonRpc.EnginePort=8551 \
@@ -80,6 +98,7 @@ exec /nethermind/nethermind \
   --HealthChecks.UIEnabled=true \
   ${FLATDB_OPTS} \
   ${LOCALIP_OPTS} \
+  ${RECEIPT_OPTS} \
   $EXTRA_OPTS
 
 # Usage: Nethermind.Runner [options]

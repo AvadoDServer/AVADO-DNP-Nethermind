@@ -1,7 +1,7 @@
 version: '3.4'
 services:
   avado-dnp-nethermind.public.dappnode.eth:
-    image: 'avado-dnp-nethermind.public.dappnode.eth:0.0.75'
+    image: 'avado-dnp-nethermind.public.dappnode.eth:0.0.76'
     build:
       context: ./build
       args:
