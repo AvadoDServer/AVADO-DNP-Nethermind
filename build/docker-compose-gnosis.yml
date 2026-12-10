@@ -1,11 +1,11 @@
 version: "3.4"
 services:
   nethermind-gnosis.avado.dnp.dappnode.eth:
-    image: "nethermind-gnosis.avado.dnp.dappnode.eth:0.0.61"
+    image: "nethermind-gnosis.avado.dnp.dappnode.eth:0.0.62"
     build:
       context: ./build
       args:
-        VERSION: 2.2.2
+        VERSION: 2.3.0
     volumes:
       - "nethermind_db:/nethermind/nethermind_db"
       - "logs:/nethermind/logs"
